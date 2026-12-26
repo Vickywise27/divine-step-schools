@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divine Step Schools — Aba, Abia State | Est. 1987</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Apply saved theme before paint to avoid flash
+    (function () {
+      try {
+        var saved = localStorage.getItem('ds-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* ── Brand Palette Extracted Directly From Official Crest (assets/crest.png) ──
+       Shield Magenta: #d01070  |  Ribbon Blue: #0090d0
+       Wooden Steps Amber: #c8925a  |  Shield Outline Charcoal: #1c1218
+    */
+    :root {
+      /* Fixed brand anchors */
+      --crest-magenta: #c8126c;
+      --crest-magenta-deep: #8d0c4d;
+      --crest-magenta-ink: #470829;
+      --crest-blue: #0090d0;
+      --crest-blue-deep: #006da0;
+      --crest-amber: #c99254;
+      --crest-amber-light: #e2b881;
+
+      /* Light theme surfaces & text */
+      --bg: #ffffff;
+      --bg-alt: #f9f6f8;
+      --card: #ffffff;
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --topbar-bg: #3b0822;
+      --band-bg: #5e0b36;
+      --footer-bg: #260616;
+      --ink: #1e131a;
+      --muted: #5d4d57;
+      --line: #eadfe5;
+      --accent-heading: #6f0a3e;
+      --accent-primary: #c8126c;
+      --accent-secondary: #007cb5;
+      --shadow-card: 0 18px 45px rgba(59, 8, 34, 0.08);
+      --shadow-modal: 0 28px 80px rgba(24, 5, 16, 0.38);
+
+      --serif: 'Cormorant Garamond', Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #120c11;
+      --bg-alt: #1a1218;
+      --card: #21171f;
+      --header-bg: rgba(18, 12, 17, 0.95);
+      --topbar-bg: #0c070b;
+      --band-bg: #3d0924;
+      --footer-bg: #0c070b;
+      --ink: #f6eff3;
+      --muted: #bfaeba;
+      --line: #342632;
+      --accent-heading: #f8e5ef;
+      --accent-primary: #e64994;
+      --accent-secondary: #43b6ec;
+      --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.45);
+      --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: min(1240px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    /* ── Announcement Bar ── */
+    .topbar {
+      background: var(--topbar-bg);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.78rem;
+      letter-spacing: 0.015em;
+    }
+    .topbar-inner {
+      min-height: 38px;
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .topbar-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #4bc0f2;
+      flex-shrink: 0;
+    }
+    .topbar-cta {
+      color: var(--crest-amber-light);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(226, 184, 129, 0.5);
+      padding-bottom: 1px;
+      transition: opacity 0.2s;
+    }
+    .topbar-cta:hover { opacity: 0.8; }
+
+    /* ── Sticky Header ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .header-inner {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
+    }
+    .brand-crest-wrap {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 2px;
+    }
+    html[data-theme="dark"] .brand-crest-wrap {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+    .brand img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--accent-heading);
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 0.59rem;
+      font-weight: 600;
+      letter-spacing: 0.095em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .nav-links > a,
+    .nav-item > button {
+      position: relative;
+      padding: 0.5rem 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s;
+    }
+    .nav-links > a:hover,
+    .nav-item > button:hover {
+      color: var(--accent-primary);
+    }
+    .nav-links > a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent-primary);
+      transition: width 0.25s ease;
+    }
+    .nav-links > a:hover::after { width: 100%; }
+
+    .nav-item { position: relative; }
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: -0.75rem;
+      min-width: 215px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      padding: 0.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown a {
+      display: block;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.83rem;
+      color: var(--ink);
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown a:hover {
+      background: var(--bg-alt);
+      color: var(--accent-primary);
+    }
+
+    /* Dark / Light Theme Toggle Button */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.78rem;
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-radius: 999px;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: inline-flex; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: inline-flex; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    .nav-links > a.nav-cta {
+      border: 1.5px solid var(--crest-magenta);
+      background: var(--crest-magenta);
+      color: #ffffff;
+      padding: 0.54rem 1.05rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .nav-links > a.nav-cta::after { display: none; }
+    .nav-links > a.nav-cta:hover {
+      background: var(--crest-magenta-deep);
+      border-color: var(--crest-magenta-deep);
+      color: #ffffff;
+    }
+    .nav-links > a.nav-portal {
+      color: var(--accent-secondary);
+      font-weight: 600;
+    }
+    .nav-links > a.nav-portal:hover {
+      color: var(--accent-primary);
+    }
+
+    .mob-controls {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .mob-theme-btn { display: inline-flex; }
+    .mob-toggle {
+      background: none;
+      border: 1px solid var(--line);
+      padding: 0.5rem;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .mob-toggle:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+    .mob-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow-card);
+      padding: 1rem 1.25rem 1.5rem;
+    }
+    .mob-drawer.open { display: block; }
+    .mob-drawer-inner {
+      width: min(1240px, 100%);
+      margin-inline: auto;
+    }
+    .drawer-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.65rem;
+    }
+    .drawer-mobile-links { display: none; margin-bottom: 1.15rem; }
+    .mob-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .mob-drawer a:hover { color: var(--accent-primary); }
+    .mob-drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .mob-drawer-actions a {
+      flex: 1 1 180px;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 1px solid var(--line);
+      padding: 0.78rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-alt);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .mob-drawer-actions a:hover {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+    .mob-drawer-actions .primary {
+      background: var(--crest-magenta);
+      color: #ffffff;
+      border-color: var(--crest-magenta);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .mob-drawer-actions .primary:hover {
+      background: var(--crest-magenta-deep);
+      border-color: var(--crest-magenta-deep);
+      color: #ffffff;
+    }
+
+    /* ── Full-Bleed Hero ── */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      max-height: 760px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #230615;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      animation: subtleZoom 16s ease-out forwards;
+    }
+    @keyframes subtleZoom {
+      from { transform: scale(1.045); }
+      to { transform: scale(1); }
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(46, 6, 28, 0.24) 0%, rgba(46, 6, 28, 0.14) 38%, rgba(38, 6, 22, 0.84) 100%),
+        linear-gradient(90deg, rgba(52, 7, 31, 0.76) 0%, rgba(52, 7, 31, 0.28) 56%, rgba(0, 110, 160, 0.08) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 6rem 0 4.25rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-copy { max-width: 660px; color: #ffffff; }
+    .eyebrow-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6cd0fa;
+      margin-bottom: 1.1rem;
+    }
+    .eyebrow-light::before {
+      content: '';
+      width: 30px;
+      height: 1.5px;
+      background: #6cd0fa;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.85rem, 6vw, 4.75rem);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      margin: 0 0 1.25rem;
+      color: #ffffff;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.26);
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: #f6d5a4;
+    }
+    .hero-lead {
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 540px;
+      margin: 0 0 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
+    }
+    .btn-primary {
+      background: var(--crest-magenta);
+      color: #ffffff;
+      border: 1px solid var(--crest-magenta);
+      padding: 0.92rem 1.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--crest-magenta-deep); transform: translateY(-1px); }
+    .btn-blue-outline {
+      border: 1px solid rgba(94, 200, 245, 0.85);
+      background: rgba(0, 144, 208, 0.22);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      padding: 0.92rem 1.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-blue-outline:hover {
+      background: rgba(0, 144, 208, 0.42);
+      border-color: #ffffff;
+    }
+
+    .hero-badge {
+      background: rgba(38, 6, 22, 0.56);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-left: 3px solid var(--crest-blue);
+      padding: 1.05rem 1.35rem;
+      color: #ffffff;
+      min-width: 225px;
+    }
+    .hero-badge-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6cd0fa;
+      font-weight: 600;
+    }
+    .hero-badge-value {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    /* ── Welcome Statement & Metrics ── */
+    .welcome {
+      background: var(--bg-alt);
+      padding: 5.25rem 0 4.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .welcome-copy {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .section-rule {
+      width: 52px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--crest-magenta), var(--crest-blue));
+      margin: 0 auto 1.6rem;
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-bottom: 0.65rem;
+    }
+    .eyebrow-magenta { color: var(--accent-primary); }
+    .welcome blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--accent-heading);
+      margin: 0;
+    }
+    .welcome-sub {
+      margin: 1.4rem auto 0;
+      max-width: 600px;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+    .metrics {
+      margin-top: 3.75rem;
+      padding-top: 2.75rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .metric-num {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 3.6vw, 2.95rem);
+      font-weight: 600;
+      color: var(--accent-heading);
+      line-height: 1;
+    }
+    .metric-label {
+      margin-top: 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── General Section Helpers ── */
+    .section-pad { padding: 5.5rem 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.75rem;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 2.95rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--accent-heading);
+      margin: 0;
+    }
+    .section-desc {
+      max-width: 460px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ── REAL School Gallery Carousel (Retained from Original Website) ── */
+    .gallery-section {
+      background: var(--bg);
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .carousel-shell {
+      position: relative;
+      background: #140b11;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--line);
+    }
+    .carousel-viewport {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      max-height: 600px;
+      width: 100%;
+      overflow: hidden;
+      background: #140b11;
+    }
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .carousel-slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 1;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      cursor: zoom-in;
+      transform: scale(1);
+    }
+    .carousel-slide.active img {
+      animation: galleryKenBurns 6.2s ease-out forwards;
+    }
+    @keyframes galleryKenBurns {
+      from { transform: scale(1.06); }
+      to { transform: scale(1); }
+    }
+    .carousel-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 52%;
+      background: linear-gradient(180deg, transparent 0%, rgba(28, 5, 17, 0.62) 48%, rgba(20, 4, 13, 0.94) 100%);
+      pointer-events: none;
+    }
+    .carousel-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #ffffff;
+    }
+    .carousel-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6cd0fa;
+      margin-bottom: 0.25rem;
+    }
+    .carousel-title {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .carousel-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.86);
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.3rem 0.75rem;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(38, 6, 22, 0.6);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .carousel-arrow:hover {
+      background: var(--crest-magenta);
+      border-color: var(--crest-magenta);
+    }
+    .carousel-arrow.prev { left: 1rem; }
+    .carousel-arrow.next { right: 1rem; }
+
+    .carousel-progress {
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crest-magenta), var(--crest-blue));
+    }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .carousel-dot {
+      width: 22px;
+      height: 4px;
+      border: 0;
+      padding: 0;
+      background: var(--line);
+      transition: background 0.25s, width 0.25s;
+    }
+    html[data-theme="dark"] .carousel-dot {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .carousel-dot.active {
+      width: 38px;
+      background: var(--crest-magenta);
+    }
+    .carousel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-right: 4.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .carousel-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .carousel-bar a,
+    .carousel-bar button {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .carousel-bar a:hover,
+    .carousel-bar button:hover {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+
+    /* ── Academic Pathways ── */
+    .pathways-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .pathway-card {
+      background: var(--card);
+      border-bottom: 2px solid var(--line);
+      transition: border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .pathway-card:hover { border-color: var(--crest-magenta); }
+    .pathway-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-alt);
+    }
+    .pathway-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s ease;
+    }
+    .pathway-card:hover .pathway-media img { transform: scale(1.045); }
+    .pathway-body {
+      padding: 1.6rem 0.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .pathway-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-bottom: 0.45rem;
+    }
+    .pathway-body h3 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--accent-heading);
+      margin: 0 0 0.65rem;
+    }
+    .pathway-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+      flex: 1;
+    }
+    .text-link {
+      align-self: flex-start;
+      background: none;
+      border: 0;
+      padding: 0 0 3px;
+      border-bottom: 1.5px solid var(--accent-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-heading);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: color 0.2s, border-color 0.2s, gap 0.2s;
+    }
+    .text-link:hover {
+      color: var(--accent-secondary);
+      border-color: var(--accent-secondary);
+      gap: 0.7rem;
+    }
+
+    /* ── Heritage & Ethos ── */
+    .heritage {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 5.5rem 0;
+    }
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+    .heritage-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .heritage-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .heritage-caption {
+      margin-top: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .heritage-content p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin: 1rem 0 0;
+    }
+    .ethos-list {
+      margin: 2rem 0 2.25rem;
+      border-top: 1px solid var(--line);
+    }
+    .ethos-row {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ethos-row strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 0.28rem;
+    }
+    .ethos-row span {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    /* ── Admissions Band ── */
+    .admissions {
+      background: linear-gradient(135deg, var(--band-bg) 0%, #3a0721 62%, #084a6e 100%);
+      color: #ffffff;
+      padding: 5.75rem 0;
+    }
+    .admissions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+    .admissions .section-title { color: #ffffff; }
+    .admissions-lead {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 1rem 0 2.5rem;
+      max-width: 470px;
+    }
+    .steps { border-top: 1px solid rgba(255, 255, 255, 0.2); }
+    .step-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .step-num {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #6cd0fa;
+      line-height: 1.1;
+    }
+    .step-row h4 { margin: 0 0 0.25rem; font-size: 0.96rem; font-weight: 600; color: #ffffff; }
+    .step-row p { margin: 0; font-size: 0.86rem; color: rgba(255, 255, 255, 0.8); }
+
+    .inquiry-card {
+      background: var(--card);
+      color: var(--ink);
+      padding: 2.5rem;
+      border-top: 4px solid var(--crest-blue);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .inquiry-card h3 {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--accent-heading);
+      margin: 0 0 0.35rem;
+    }
+    .inquiry-card .sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 1.6rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: end;
+    }
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-heading);
+      margin-bottom: 0.4rem;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      border-radius: 0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--crest-blue);
+      background: var(--card);
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--crest-magenta);
+      color: #ffffff;
+      border: 0;
+      padding: 0.95rem 1.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--crest-magenta-deep); }
+    .form-notice {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: rgba(0, 144, 208, 0.12);
+      border-left: 3px solid var(--crest-blue);
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+    .form-notice.show { display: block; }
+
+    /* ── Voices & News ── */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+    .quote-box {
+      background: var(--bg-alt);
+      border-left: 3px solid var(--crest-magenta);
+      padding: 2.5rem;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quote-mark {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      line-height: 0.6;
+      color: var(--accent-primary);
+      margin-bottom: 0.9rem;
+    }
+    .quote-text {
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      font-style: italic;
+      line-height: 1.48;
+      color: var(--accent-heading);
+      margin: 0 0 1.6rem;
+    }
+    .quote-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .quote-author { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .quote-role { font-size: 0.78rem; color: var(--muted); }
+    .quote-dots { display: flex; gap: 0.45rem; }
+    .quote-dot {
+      width: 24px;
+      height: 3px;
+      border: 0;
+      background: var(--line);
+      padding: 0;
+      transition: background 0.2s;
+    }
+    .quote-dot.active { background: var(--accent-secondary); }
+
+    .news-list { border-top: 1px solid var(--line); }
+    .news-item {
+      padding: 1.3rem 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .news-date {
+      text-align: center;
+      padding-right: 1rem;
+      border-right: 1px solid var(--line);
+    }
+    .news-date strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--accent-heading);
+    }
+    .news-date span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+    }
+    .news-item h4 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent-heading);
+      margin: 0 0 0.25rem;
+      line-height: 1.25;
+    }
+    .news-item p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    /* ── Campuses ── */
+    .campuses {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      padding: 5rem 0;
+    }
+    .campus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .campus-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--crest-magenta);
+      padding: 2rem;
+    }
+    .campus-card:nth-child(2) { border-top-color: var(--crest-blue); }
+    .campus-card:nth-child(3) { border-top-color: var(--crest-amber); }
+    .campus-card .label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 0.45rem;
+    }
+    .campus-card:nth-child(2) .label { color: var(--accent-secondary); }
+    .campus-card:nth-child(3) .label { color: var(--crest-amber); }
+    .campus-card h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent-heading);
+      margin: 0 0 0.6rem;
+    }
+    .campus-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: var(--footer-bg);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 4.5rem 0 2.25rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 3rem;
+      padding-bottom: 3.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+    .footer-crest {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .footer-crest img { max-height: 100%; width: auto; object-fit: contain; }
+    .footer-brand-name {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .footer-brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6cd0fa;
+    }
+    .footer-desc { font-size: 0.87rem; max-width: 300px; margin: 0 0 1.35rem; line-height: 1.6; }
+    .footer-socials { display: flex; gap: 0.6rem; }
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-socials a:hover { border-color: #6cd0fa; color: #6cd0fa; }
+    .footer-col h5 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crest-amber-light);
+      margin: 0 0 1.15rem;
+    }
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+    }
+    .footer-col a:hover { color: #ffffff; }
+    .footer-bottom {
+      padding-top: 1.75rem;
+      padding-right: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.56);
+    }
+    .footer-bottom-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .footer-subtle-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      color: rgba(255, 255, 255, 0.34);
+      font-size: 0.72rem;
+      transition: color 0.2s;
+    }
+    .footer-subtle-link:hover {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ── WAEC Registration Section ── */
+    .waec-section {
+      background: var(--bg);
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .waec-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .waec-highlights {
+      margin: 1.75rem 0 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .waec-highlight-row {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .waec-badge-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(0, 144, 208, 0.12);
+      color: var(--accent-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .waec-highlight-row strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--accent-heading);
+      margin-bottom: 0.15rem;
+    }
+    .waec-highlight-row span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .waec-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--crest-magenta);
+      padding: 2.35rem;
+      box-shadow: var(--shadow-card);
+    }
+    .waec-card h3 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--accent-heading);
+      margin: 0 0 0.35rem;
+    }
+    .waec-card .sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: #1f8a4c;
+      color: #ffffff;
+      border: 1px solid #1f8a4c;
+      padding: 0.82rem 1.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-wa:hover {
+      background: #176c3a;
+      border-color: #176c3a;
+      transform: translateY(-1px);
+      color: #ffffff;
+    }
+    .btn-wa-block {
+      width: 100%;
+      margin-top: 0.75rem;
+    }
+    .form-notice a.inline-wa-link {
+      color: #1c7c54;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    html[data-theme="dark"] .form-notice a.inline-wa-link {
+      color: #6ee7a8;
+    }
+
+    /* ── Floating WhatsApp Icon Button ── */
+    .wa-fab {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 40;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #0b2e19;
+      border: 0;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .wa-fab:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+    }
+    .wa-fab svg { flex-shrink: 0; }
+    .wa-fab-label { display: none; }
+
+    /* ── Native Dialogs (Info + Photo Lightbox) ── */
+    dialog {
+      border: 0;
+      padding: 0;
+      max-width: 540px;
+      width: calc(100% - 2rem);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-modal);
+    }
+    dialog::backdrop {
+      background: rgba(18, 6, 14, 0.76);
+      backdrop-filter: blur(5px);
+    }
+    dialog.lightbox {
+      max-width: 980px;
+      background: #0d080c;
+      color: #ffffff;
+    }
+    .lightbox img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #0d080c;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .lightbox-bar strong {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .modal-body { padding: 2.25rem; }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .modal-head h3 {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--accent-heading);
+      margin: 0;
+    }
+    .modal-close {
+      background: none;
+      border: 1px solid var(--line);
+      width: 34px;
+      height: 34px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .lightbox .modal-close {
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+    .modal-close:hover { color: var(--accent-primary); border-color: var(--accent-primary); }
+    .modal-list {
+      margin: 1rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .modal-list li { margin-bottom: 0.45rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .heritage-grid,
+      .admissions-grid,
+      .waec-grid,
+      .voices-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+      .hero-badge { display: none; }
+    }
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .mob-controls { display: inline-flex; }
+      .drawer-mobile-links { display: block; }
+    }
+    @media (max-width: 900px) {
+      .pathways-grid, .campus-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .metrics { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 1.75rem, 1240px); }
+      .hero { min-height: 68vh; }
+      .hero-content { padding: 4.5rem 0 3rem; }
+      .form-grid, .footer-grid { grid-template-columns: 1fr; }
+      .inquiry-card { padding: 1.75rem; }
+      .quote-box { padding: 1.75rem; min-height: auto; }
+      .brand-name { font-size: 1.24rem; }
+      .brand-sub { font-size: 0.56rem; letter-spacing: 0.08em; }
+      .brand-crest-wrap { width: 44px; height: 44px; }
+      .brand img { height: 40px; }
+      .carousel-bar { padding-right: 0; }
+      .waec-card { padding: 1.6rem; }
+      .wa-fab { padding: 0; width: 52px; justify-content: center; }
+      .wa-fab-label { display: none; }
+      .carousel-caption { padding: 1rem 1.15rem; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+      .carousel-arrow { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slim Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-dot"></span>
+        <span>Admissions open for the <strong>2026/2027</strong> academic session</span>
+        <a href="#admissions" class="topbar-cta">Apply Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-crest-wrap">
+          <img src="assets/crest.png" alt="Divine Step Schools official crest" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Divine Step Schools</span>
+          <span class="brand-sub">Vision to Learn · Secret to Success</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <div class="nav-item">
+          <button type="button" aria-haspopup="true">
+            About
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown">
+            <a href="#heritage">Our History &amp; Heritage</a>
+            <a href="#heritage">Mission &amp; Vision</a>
+            <a href="#campuses">Our Three Campuses</a>
+            <a href="#" data-open-anthem>School Anthem</a>
+          </div>
+        </div>
+        <a href="#gallery">Gallery</a>
+        <a href="#academics">Academics</a>
+        <a href="#exams">Exams</a>
+        <a href="#voices">Community</a>
+        <a href="#news">News</a>
+        <a href="#campuses">Contact</a>
+        <a href="http://dsimssaba.mannezedu.ng/ResultChecker" target="_blank" rel="noopener noreferrer" class="nav-portal">Result Checker</a>
+        <a href="http://dsimssaba.mannezedu.ng" target="_blank" rel="noopener noreferrer" class="nav-portal">Staff Portal</a>
+
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark and light mode">
+          <span class="icon-moon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          </span>
+          <span class="icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          </span>
+          <span class="theme-label">Dark</span>
+        </button>
+
+        <a href="#admissions" class="nav-cta">Apply Now</a>
+      </nav>
+
+      <div class="mob-controls">
+        <button type="button" class="theme-toggle mob-theme-btn" data-theme-toggle aria-label="Toggle dark and light mode">
+          <span class="icon-moon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          </span>
+          <span class="icon-sun" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" class="mob-toggle" id="mob-toggle" aria-label="Open menu and portals" aria-expanded="false" aria-controls="mob-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mob-drawer">
+      <div class="mob-drawer-inner">
+        <div class="drawer-mobile-links">
+          <a href="#heritage">About &amp; Heritage</a>
+          <a href="#gallery">Photo Gallery</a>
+          <a href="#academics">Academics</a>
+          <a href="#admissions">Admissions</a>
+          <a href="#exams">Approved Exams Form</a>
+          <a href="#voices">Community</a>
+          <a href="#news">News &amp; Calendar</a>
+          <a href="#campuses">Contact &amp; Campuses</a>
+        </div>
+        <div class="drawer-section-label">School Portals &amp; Quick Access</div>
+        <div class="mob-drawer-actions">
+          <a href="http://dsimssaba.mannezedu.ng/ResultChecker" target="_blank" rel="noopener noreferrer">
+            Result Checker
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="http://dsimssaba.mannezedu.ng" target="_blank" rel="noopener noreferrer">
+            Staff Portal
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="#exams">Register for Exams</a>
+          <a href="#admissions" class="primary">Apply for Admission</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Cinematic Hero -->
+    <section class="hero">
+      <img id="slot-hero" src="assets/hero-campus.jpg" alt="Divine Step Schools campus concept view" class="hero-img" />
+      <div class="hero-scrim"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow-light">Established 1987 · Aba, Abia State</div>
+          <h1>Vision to Learn.<br /><em>Secret to Success.</em></h1>
+          <p class="hero-lead">
+            For nearly four decades, Divine Step Schools has shaped disciplined minds, moral character, and academic excellence across Creche, Nursery, Primary, and College.
+          </p>
+          <div class="hero-actions">
+            <a href="#admissions" class="btn-primary">
+              Apply for Admission
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#gallery" class="btn-blue-outline">View School Gallery</a>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-label">Approved Examinations</div>
+          <div class="hero-badge-value">WAEC · NECO · JSCE · FSLC</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Welcome & Metrics -->
+    <section class="welcome">
+      <div class="container">
+        <div class="welcome-copy">
+          <div class="section-rule"></div>
+          <div class="eyebrow">Welcome to Divine Step</div>
+          <blockquote>
+            “Parading character and excellence for the nation — preparing every learner not only to pass examinations, but to lead with wisdom and integrity.”
+          </blockquote>
+          <p class="welcome-sub">
+            From a pupil’s very first morning in Early Years to final WAEC and NECO examinations at Divine Step College, we pair structured academics with genuine pastoral care.
+          </p>
+        </div>
+
+        <div class="metrics">
+          <div>
+            <div class="metric-num">1987</div>
+            <div class="metric-label">Founded in Aba</div>
+          </div>
+          <div>
+            <div class="metric-num">3</div>
+            <div class="metric-label">Dedicated Campuses</div>
+          </div>
+          <div>
+            <div class="metric-num">4</div>
+            <div class="metric-label">Learning Stages</div>
+          </div>
+          <div>
+            <div class="metric-num">WAEC &amp; NECO</div>
+            <div class="metric-label">Approved College</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL School Gallery Carousel (Brought Over From Original Website) -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow eyebrow-magenta">Campus Life Gallery</div>
+            <h2 class="section-title">Moments From Our Pupils &amp; Students</h2>
+          </div>
+          <p class="section-desc">
+            Real photos retained from the Divine Step Schools website — click any photo to view full size, or use the arrows and progress dots below.
+          </p>
+        </div>
+
+        <div class="carousel-shell" id="gallery-carousel" aria-roledescription="carousel" aria-label="Divine Step Schools Photo Gallery">
+          <div class="carousel-viewport" id="carousel-viewport">
+            <div class="carousel-scrim"></div>
+
+            <button type="button" class="carousel-arrow prev" id="car-prev" aria-label="Previous photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow next" id="car-next" aria-label="Next photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+
+            <div class="carousel-caption">
+              <div>
+                <div class="carousel-cat" id="car-cat">Science Practicals</div>
+                <h3 class="carousel-title" id="car-title">Students in the Biology Lab</h3>
+              </div>
+              <span class="carousel-count" id="car-count">01 / 06</span>
+            </div>
+          </div>
+          <div class="carousel-progress"><div class="carousel-progress-bar" id="car-progress"></div></div>
+        </div>
+
+        <div class="carousel-bar">
+          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Slide indicators"></div>
+          <div class="carousel-bar-actions">
+            <button type="button" id="car-autoplay">Pause Slideshow</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Pathways -->
+    <section id="academics" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Academic Pathways</div>
+            <h2 class="section-title">A Seamless Journey from<br />Early Years to College</h2>
+          </div>
+          <p class="section-desc">
+            Every division follows a carefully sequenced curriculum tailored to the intellectual, moral, and social growth of your child.
+          </p>
+        </div>
+
+        <div class="pathways-grid">
+          <article class="pathway-card">
+            <div class="pathway-media">
+              <img id="slot-early" src="assets/early-years.jpg" alt="Early Years Foundation classroom preview" />
+            </div>
+            <div class="pathway-body">
+              <div class="pathway-tag">Creche · Kindergarten · Nursery</div>
+              <h3>Early Years Foundation</h3>
+              <p>A joyful, attentive beginning grounded in phonics, early numeracy, creative discovery, and warm character habits inside bright, safe classrooms.</p>
+              <button type="button" class="text-link" data-section="early">
+                Explore Early Years
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="pathway-card">
+            <div class="pathway-media">
+              <img id="slot-primary" src="assets/primary-class.jpg" alt="Primary school classroom preview" />
+            </div>
+            <div class="pathway-body">
+              <div class="pathway-tag">Basic 1 – 6 · FSLC &amp; Common Entrance</div>
+              <h3>Primary School</h3>
+              <p>Building confident readers, analytical thinkers, and compassionate young citizens with strong foundations in English, Mathematics, Science, and ICT.</p>
+              <button type="button" class="text-link" data-section="primary">
+                Explore Primary
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="pathway-card">
+            <div class="pathway-media">
+              <img id="slot-college" src="assets/college-lab.jpg" alt="Divine Step College science laboratory preview" />
+            </div>
+            <div class="pathway-body">
+              <div class="pathway-tag">JSS 1 – SSS 3 · JSCE, WAEC &amp; NECO</div>
+              <h3>Divine Step College</h3>
+              <p>Equipped Biology, Chemistry, and Physics laboratories, dedicated subject specialists, leadership societies, and disciplined preparation for national exams.</p>
+              <button type="button" class="text-link" data-section="college">
+                Explore College
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage, Library & Mission/Vision -->
+    <section id="heritage" class="heritage">
+      <div class="container heritage-grid">
+        <div>
+          <div class="heritage-photo">
+            <img id="slot-library" src="assets/library.jpg" alt="School library preview" />
+          </div>
+          <div class="heritage-caption">Focused scholarship and independent research — the heart of life at Divine Step.</div>
+        </div>
+        <div class="heritage-content">
+          <div class="eyebrow eyebrow-magenta">Our Heritage</div>
+          <h2 class="section-title">Nearly Four Decades of Purposeful Education</h2>
+          <p>
+            Established in Aba in 1987 as God’swill Day Nursery School, Divine Step Schools has grown through consistency, integrity, and close partnership with families into a multi-campus institution approved for FSLC, Common Entrance, JSCE, WAEC, and NECO examinations.
+          </p>
+
+          <div class="ethos-list">
+            <div class="ethos-row">
+              <strong>Our Motto</strong>
+              <span>Vision to Learn — Secret to Success.</span>
+            </div>
+            <div class="ethos-row">
+              <strong>Our Mission</strong>
+              <span>To nurture disciplined, curious, and morally grounded learners through dedicated teaching, practical facilities, and strong family partnership.</span>
+            </div>
+            <div class="ethos-row">
+              <strong>Our Vision</strong>
+              <span>To be a universal model institution par excellence, shaping confident leaders who excel in scholarship and service.</span>
+            </div>
+          </div>
+
+          <button type="button" class="text-link" data-open-anthem>
+            Read the School Anthem
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admissions & Inquiry -->
+    <section id="admissions" class="admissions">
+      <div class="container admissions-grid">
+        <div>
+          <div class="eyebrow" style="color: #6cd0fa;">Admissions · 2026/2027</div>
+          <h2 class="section-title">Begin Your Child’s Journey With Us</h2>
+          <p class="admissions-lead">
+            Applications are welcomed into Creche, Kindergarten, Nursery, Primary, and College. Our admissions team is delighted to guide prospective families through a campus visit and assessment.
+          </p>
+
+          <div class="steps">
+            <div class="step-row">
+              <div class="step-num">01</div>
+              <div>
+                <h4>Enquire or Schedule a Visit</h4>
+                <p>Reach out through our form or WhatsApp line to confirm class availability and tour your preferred campus.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">02</div>
+              <div>
+                <h4>Obtain the Application Form</h4>
+                <p>Collect a form from any campus administrative office or submit your enquiry online to begin registration.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">03</div>
+              <div>
+                <h4>Entrance Assessment</h4>
+                <p>Prospective Primary and College students complete a friendly placement assessment in core subjects.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">04</div>
+              <div>
+                <h4>Admission &amp; Welcome Pack</h4>
+                <p>Successful families receive onboarding guidelines, the academic calendar, and portal credentials.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+            <a href="https://wa.me/2349168960668" target="_blank" rel="noopener noreferrer" class="btn-wa" data-wa-link="admissions">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.9 9.85Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              Apply via WhatsApp
+            </a>
+            <span style="font-size: 0.82rem; color: rgba(255,255,255,0.78);">Direct DM: <strong data-wa-display>09168960668</strong></span>
+          </div>
+        </div>
+
+        <form class="inquiry-card" id="inquiry-form">
+          <h3>Request Information</h3>
+          <p class="sub">Our admissions office responds promptly during school hours.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="p-name">Parent / Guardian Name</label>
+              <input id="p-name" type="text" required placeholder="Full name" />
+            </div>
+            <div class="field">
+              <label for="p-phone">Phone / WhatsApp</label>
+              <input id="p-phone" type="tel" required placeholder="+234 800 000 0000" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="p-section">Entry Section</label>
+              <select id="p-section">
+                <option>Creche / KG / Nursery</option>
+                <option>Primary School (Basic 1–6)</option>
+                <option>College (JSS 1–SSS 3)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p-campus">Preferred Campus</label>
+              <select id="p-campus">
+                <option>Main Campus — 79/81 Akukwu St</option>
+                <option>Campus II — 21 Akukwu St</option>
+                <option>College — 9A St. John’s St</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-msg">How can we help?</label>
+            <textarea id="p-msg" rows="3" placeholder="Tell us about your child's current class or preferred tour date..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Submit Enquiry</button>
+          <a href="https://wa.me/2349168960668" target="_blank" rel="noopener noreferrer" class="btn-wa btn-wa-block" data-wa-link="admissions">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.9 9.85Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            Chat With Admissions on WhatsApp
+          </a>
+          <div class="form-notice" id="form-notice">
+            Thank you for your enquiry. Your details are saved for review — you can also <a href="#" class="inline-wa-link" id="inquiry-wa-send" target="_blank" rel="noopener noreferrer">send this enquiry directly via WhatsApp</a>.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Approved Examinations Registration Form (WAEC, NECO, JSCE, FSLC) -->
+    <section id="exams" class="waec-section">
+      <div class="container waec-grid">
+        <div>
+          <div class="eyebrow eyebrow-magenta">Approved Examination Centre</div>
+          <h2 class="section-title">Register for Approved School Examinations</h2>
+          <p class="section-desc" style="margin-top: 1rem;">
+            Divine Step Schools is an approved centre for <strong>WAEC, NECO, JSCE, and FSLC</strong>. Choose your preferred examination in the form to begin registration or request deadlines and fee details.
+          </p>
+
+          <div class="waec-highlights">
+            <div class="waec-highlight-row">
+              <div class="waec-badge-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              </div>
+              <div>
+                <strong>WAEC &amp; NECO (Senior College)</strong>
+                <span>Equipped Biology, Chemistry, and Physics labs plus Science, Arts &amp; Commercial tracks at 9A St. John’s Street, Aba.</span>
+              </div>
+            </div>
+            <div class="waec-highlight-row">
+              <div class="waec-badge-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div>
+                <strong>JSCE &amp; FSLC (Junior &amp; Primary)</strong>
+                <span>Structured preparation, mock tests, and dedicated guidance for Basic 6 and JSS 3 candidates sitting state &amp; national exams.</span>
+              </div>
+            </div>
+            <div class="waec-highlight-row">
+              <div class="waec-badge-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div>
+                <strong>Fast Verification &amp; Follow-Up</strong>
+                <span>Submit your details online and receive registration deadlines, fees, and biometric schedules via WhatsApp or phone.</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/2349168960668" target="_blank" rel="noopener noreferrer" class="btn-wa" data-wa-link="exams">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.9 9.85Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            Ask About Exams on WhatsApp
+          </a>
+        </div>
+
+        <form class="waec-card" id="exam-form">
+          <h3>Approved Exam Registration Form</h3>
+          <p class="sub">Select any of our 4 approved examinations and enter candidate details accurately.</p>
+
+          <div class="field">
+            <label for="ex-type">Select Examination</label>
+            <select id="ex-type" required>
+              <option value="WAEC (WASSCE)">WAEC — West African Senior School Certificate (WASSCE)</option>
+              <option value="NECO (SSCE)">NECO — Senior School Certificate Examination (SSCE)</option>
+              <option value="JSCE (BECE)">JSCE — Junior Secondary Certificate Examination (BECE)</option>
+              <option value="FSLC">FSLC — First School Leaving Certificate</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ex-name">Candidate Full Name (Surname First)</label>
+            <input id="ex-name" type="text" required autocomplete="name" placeholder="e.g. Okafor Chidinma Grace" />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="ex-dob">Date of Birth</label>
+              <input id="ex-dob" type="date" required autocomplete="bday" />
+            </div>
+            <div class="field">
+              <label for="ex-gender">Gender</label>
+              <select id="ex-gender" required>
+                <option value="">Select gender</option>
+                <option>Female</option>
+                <option>Male</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="ex-phone">WhatsApp / Phone Number</label>
+              <input id="ex-phone" type="tel" required autocomplete="tel" placeholder="e.g. 0803 000 0000" />
+            </div>
+            <div class="field">
+              <label for="ex-email">Email Address (Optional)</label>
+              <input id="ex-email" type="email" autocomplete="email" placeholder="name@example.com" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="ex-category">Candidate Category</label>
+              <select id="ex-category" required>
+                <option>Internal Student</option>
+                <option>Transfer Student</option>
+                <option>External / Private Candidate</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ex-year">Target Exam Year</label>
+              <select id="ex-year" required>
+                <option>2027</option>
+                <option>2028</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="ex-track-wrap">
+            <label for="ex-track" id="ex-track-label">Preferred Subject Track</label>
+            <select id="ex-track">
+              <option>Science (Physics, Chemistry, Biology, etc.)</option>
+              <option>Arts / Humanities (Literature, Government, CRS, etc.)</option>
+              <option>Commercial (Accounting, Commerce, Economics, etc.)</option>
+              <option>Not Applicable / General Curriculum</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ex-subjects" id="ex-subjects-label">Selected Subjects / Additional Notes</label>
+            <textarea id="ex-subjects" rows="3" placeholder="List subjects or any question regarding fees, dates, or campus placement..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit" id="ex-submit-btn">Submit WAEC Registration</button>
+
+          <div class="form-notice" id="exam-notice">
+            <strong>Examination registration interest received!</strong> For fastest verification, <a href="#" id="exam-wa-send" class="inline-wa-link" target="_blank" rel="noopener noreferrer">send your details directly on WhatsApp →</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Community Voices & News -->
+    <section id="voices" class="section-pad">
+      <div class="container voices-grid">
+        <div>
+          <div class="eyebrow eyebrow-magenta">Community Voices</div>
+          <h2 class="section-title" style="margin-bottom: 1.75rem;">Trusted by Families Across Aba</h2>
+          <div class="quote-box">
+            <div>
+              <div class="quote-mark">“</div>
+              <p class="quote-text" id="quote-text"></p>
+            </div>
+            <div class="quote-meta">
+              <div>
+                <div class="quote-author" id="quote-author"></div>
+                <div class="quote-role" id="quote-role"></div>
+              </div>
+              <div class="quote-dots" role="tablist" aria-label="Testimonials">
+                <button type="button" class="quote-dot active" data-quote="0" aria-label="Testimonial 1"></button>
+                <button type="button" class="quote-dot" data-quote="1" aria-label="Testimonial 2"></button>
+                <button type="button" class="quote-dot" data-quote="2" aria-label="Testimonial 3"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="news">
+          <div class="eyebrow">School Calendar &amp; Updates</div>
+          <h2 class="section-title" style="margin-bottom: 1.75rem;">Latest News &amp; Key Dates</h2>
+          <div class="news-list">
+            <article class="news-item">
+              <div class="news-date"><strong>01</strong><span>Sep</span></div>
+              <div>
+                <h4>2026/2027 Admissions Open Across All Campuses</h4>
+                <p>Enquiries and entrance assessments are underway for Nursery, Primary, and College intakes.</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <div class="news-date"><strong>14</strong><span>Oct</span></div>
+              <div>
+                <h4>Annual Science Practicals &amp; Cultural Day Showcase</h4>
+                <p>Students celebrate Nigerian heritage alongside Biology, Chemistry, and Physics demonstrations.</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <div class="news-date"><strong>PDF</strong><span>Docs</span></div>
+              <div>
+                <h4>Academic Calendar &amp; Term Timetables</h4>
+                <p>Up-to-date downloadable session calendar and examination schedules for parents and pupils.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campuses -->
+    <section id="campuses" class="campuses">
+      <div class="container">
+        <div class="eyebrow">Visit Us</div>
+        <h2 class="section-title">Three Campuses in Aba, Abia State</h2>
+        <div class="campus-grid">
+          <div class="campus-card">
+            <div class="label">Campus I · Main</div>
+            <h3>Akukwu Street Campus</h3>
+            <p>No. 79/81 Akukwu Street, Off 61 Iheorji Avenue, Aba, Abia State, Nigeria.</p>
+          </div>
+          <div class="campus-card">
+            <div class="label">Campus II</div>
+            <h3>Primary &amp; Early Years</h3>
+            <p>21 Akukwu Street, Aba, Abia State, Nigeria.</p>
+          </div>
+          <div class="campus-card">
+            <div class="label">College Campus</div>
+            <h3>Secondary Section</h3>
+            <p>9A St. John’s Street, Aba, Abia State, Nigeria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="footer-crest">
+              <img src="assets/crest.png" alt="Divine Step Schools crest" />
+            </div>
+            <div>
+              <div class="footer-brand-name">Divine Step Schools</div>
+              <div class="footer-brand-sub">Est. 1987 · Aba</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Parading character and academic excellence for the nation across Creche, Nursery, Primary, and College.
+          </p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="#campuses" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1Z"/></svg>
+            </a>
+            <a href="#campuses" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="https://wa.me/2349168960668" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-wa-link="admissions">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.9 9.85Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="#heritage">About &amp; Heritage</a></li>
+            <li><a href="#gallery">Photo Gallery</a></li>
+            <li><a href="#academics">Academic Pathways</a></li>
+            <li><a href="#news">News &amp; Calendar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Portals &amp; Admissions</h5>
+          <ul>
+            <li><a href="#admissions">Apply for Admission</a></li>
+            <li><a href="#exams">Approved Exams Form</a></li>
+            <li><a href="http://dsimssaba.mannezedu.ng/ResultChecker" target="_blank" rel="noopener noreferrer">Result Checker</a></li>
+            <li><a href="http://dsimssaba.mannezedu.ng" target="_blank" rel="noopener noreferrer">Staff Login</a></li>
+            <li><a href="#news">School Timetable</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Enquiries</h5>
+          <ul>
+            <li>P.O. Box 7704, Aba, Abia State</li>
+            <li><a href="mailto:info@divinestepschools.com.ng">info@divinestepschools.com.ng</a></li>
+            <li><a href="mailto:enquiry@divinestepschools.com.ng">enquiry@divinestepschools.com.ng</a></li>
+            <li style="color: #6cd0fa;">WhatsApp: <a href="https://wa.me/2349168960668" target="_blank" rel="noopener noreferrer" data-wa-link="admissions" data-wa-display>09168960668</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Divine Step Schools. All Rights Reserved.</span>
+        <div class="footer-bottom-right">
+          <span>Vision to Learn — Secret to Success</span>
+          <a href="admin.html" class="footer-subtle-link" aria-label="Portal sign in" title="Portal">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Portal</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (number configured once in DEFAULT_SCHOOL_CONFIG or via Admin Dashboard) -->
+  <a href="https://wa.me/2349168960668" target="_blank" rel="noopener noreferrer" class="wa-fab" id="wa-fab" data-wa-link="admissions" aria-label="Apply for admission on WhatsApp" title="Apply for admission on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.9 9.85Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span class="wa-fab-label">Apply on WhatsApp</span>
+  </a>
+
+  <!-- Detail Modal -->
+  <dialog id="info-dialog">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h3 id="modal-title">Title</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">×</button>
+      </div>
+      <p id="modal-text" style="margin:0; font-size:0.93rem; color:var(--muted); line-height:1.65;"></p>
+      <ul id="modal-list" class="modal-list"></ul>
+      <div style="margin-top:1.75rem; display:flex; justify-content:flex-end;">
+        <a href="#admissions" id="modal-cta" class="btn-primary" style="padding:0.7rem 1.4rem;">Apply Now</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Gallery Lightbox -->
+  <dialog id="lightbox-dialog" class="lightbox">
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-bar">
+      <div>
+        <div id="lb-cat" style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.14em; color:#6cd0fa; font-weight:700;"></div>
+        <strong id="lb-title"></strong>
+      </div>
+      <button type="button" class="modal-close" id="lb-close" aria-label="Close photo view">×</button>
+    </div>
+  </dialog>
+
+  <script>
+    // Dark / Light Theme Toggle
+    const root = document.documentElement;
+    function syncThemeLabels() {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      document.querySelectorAll('.theme-label').forEach((el) => {
+        el.textContent = isDark ? 'Light' : 'Dark';
+      });
+    }
+    syncThemeLabels();
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('ds-theme', next); } catch (e) {}
+        syncThemeLabels();
+      });
+    });
+
+    // Mobile Menu
+    const mobToggle = document.getElementById('mob-toggle');
+    const mobDrawer = document.getElementById('mob-drawer');
+    mobToggle.addEventListener('click', () => {
+      const open = mobDrawer.classList.toggle('open');
+      mobToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobDrawer.classList.remove('open');
+        mobToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Apply custom site slot images uploaded from Admin Dashboard
+    const DEFAULT_SLOTS = {
+      hero: 'assets/hero-campus.jpg',
+      early: 'assets/early-years.jpg',
+      primary: 'assets/primary-class.jpg',
+      college: 'assets/college-lab.jpg',
+      library: 'assets/library.jpg'
+    };
+    try {
+      const savedSlots = JSON.parse(localStorage.getItem('ds-site-slots') || '{}');
+      Object.keys(DEFAULT_SLOTS).forEach((key) => {
+        const el = document.getElementById('slot-' + key);
+        if (el && savedSlots[key]) el.src = savedSlots[key];
+      });
+    } catch (e) {}
+
+    // Animated Real School Gallery Carousel (synced with Admin Dashboard via localStorage)
+    const DEFAULT_GALLERY = [
+      { src: 'assets/gallery/IMG-20200311-WA0002.jpg', title: 'Students in the Biology Lab', cat: 'Science Practicals', hidden: false },
+      { src: 'assets/gallery/IMG-20200312-WA0007.jpg', title: 'Students in the Physics Lab', cat: 'Science Practicals', hidden: false },
+      { src: 'assets/gallery/IMG-20200312-WA0008.jpg', title: 'Pupils During Physical Fitness Exercise', cat: 'Health & Athletics', hidden: false },
+      { src: 'assets/gallery/IMG-20200312-WA0009.jpg', title: 'Pupils on the Devotion Ground', cat: 'Morning Assembly', hidden: false },
+      { src: 'assets/gallery/IMG-20200312-WA0010.jpg', title: 'Students in the Chemistry Lab', cat: 'Science Practicals', hidden: false },
+      { src: 'assets/gallery/IMG-20200312-WA0012.jpg', title: 'Pupils in Their Cultural Day Display', cat: 'Culture & Heritage', hidden: false }
+    ];
+
+    function loadGallery() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('ds-gallery') || 'null');
+        if (Array.isArray(stored) && stored.length) {
+          const visible = stored.filter((g) => !g.hidden && g.src);
+          if (visible.length) return visible;
+        }
+      } catch (e) {}
+      return DEFAULT_GALLERY;
+    }
+
+    const galleryData = loadGallery();
+    const viewport = document.getElementById('carousel-viewport');
+    const dotsWrap = document.getElementById('carousel-dots');
+    const carCat = document.getElementById('car-cat');
+    const carTitle = document.getElementById('car-title');
+    const carCount = document.getElementById('car-count');
+    const carProgress = document.getElementById('car-progress');
+    const autoplayBtn = document.getElementById('car-autoplay');
+    const carouselEl = document.getElementById('gallery-carousel');
+    const lb = document.getElementById('lightbox-dialog');
+    const SLIDE_MS = 5000;
+
+    // Build slides & slim dots dynamically
+    const scrimNode = viewport.querySelector('.carousel-scrim');
+    const slides = galleryData.map((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'carousel-slide' + (idx === 0 ? ' active' : '');
+      div.dataset.title = item.title || 'School Life';
+      div.dataset.cat = item.cat || 'Campus Life';
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.title || 'Divine Step Schools photo';
+      img.addEventListener('click', () => {
+        document.getElementById('lb-img').src = item.src;
+        document.getElementById('lb-img').alt = img.alt;
+        document.getElementById('lb-cat').textContent = div.dataset.cat;
+        document.getElementById('lb-title').textContent = div.dataset.title;
+        stopAutoplay();
+        lb.showModal();
+      });
+      div.appendChild(img);
+      viewport.insertBefore(div, scrimNode);
+      return div;
+    });
+
+    const dots = galleryData.map((item, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Photo ${idx + 1}: ${item.title || ''}`);
+      dot.addEventListener('click', () => { showSlide(idx); startAutoplay(); });
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    let current = 0;
+    let isPlaying = true;
+    let timer = null;
+
+    function restartProgress() {
+      carProgress.style.transition = 'none';
+      carProgress.style.width = '0%';
+      void carProgress.offsetWidth;
+      if (isPlaying && slides.length > 1) {
+        carProgress.style.transition = `width ${SLIDE_MS}ms linear`;
+        carProgress.style.width = '100%';
+      }
+    }
+
+    function showSlide(index) {
+      if (!slides.length) return;
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.remove('active');
+        if (i === current) {
+          void s.offsetWidth;
+          s.classList.add('active');
+        }
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      carCat.textContent = slides[current].dataset.cat;
+      carTitle.textContent = slides[current].dataset.title;
+      carCount.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      restartProgress();
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (isPlaying && slides.length > 1) {
+        restartProgress();
+        timer = setInterval(() => showSlide(current + 1), SLIDE_MS);
+      }
+    }
+    function stopAutoplay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      carProgress.style.transition = 'none';
+    }
+
+    document.getElementById('car-prev').addEventListener('click', () => { showSlide(current - 1); startAutoplay(); });
+    document.getElementById('car-next').addEventListener('click', () => { showSlide(current + 1); startAutoplay(); });
+    autoplayBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      autoplayBtn.textContent = isPlaying ? 'Pause Slideshow' : 'Resume Slideshow';
+      isPlaying ? startAutoplay() : stopAutoplay();
+    });
+    carouselEl.addEventListener('mouseenter', stopAutoplay);
+    carouselEl.addEventListener('mouseleave', startAutoplay);
+    document.addEventListener('keydown', (e) => {
+      if (document.querySelector('dialog[open]')) return;
+      if (e.key === 'ArrowLeft') { showSlide(current - 1); startAutoplay(); }
+      if (e.key === 'ArrowRight') { showSlide(current + 1); startAutoplay(); }
+    });
+    showSlide(0);
+    startAutoplay();
+
+    document.getElementById('lb-close').addEventListener('click', () => { lb.close(); startAutoplay(); });
+    lb.addEventListener('click', (e) => { if (e.target === lb) { lb.close(); startAutoplay(); } });
+
+    // Testimonial Switcher
+    const quotes = [
+      {
+        text: 'What stands out most is the discipline and genuine warmth of the teachers. Both of our children built strong reading habits early and look forward to school every morning.',
+        author: 'Mrs. C. Okafor',
+        role: 'Parent — Primary & College'
+      },
+      {
+        text: 'The science practicals and steady academic mentorship at Divine Step College gave me the confidence I needed to excel in my WAEC examinations and transition smoothly to university.',
+        author: 'K. Nwosu',
+        role: 'Alumnus — Class of 2022'
+      },
+      {
+        text: 'Beyond grades, Divine Step raises respectful, articulate young people. We value how closely the school communicates with parents throughout each term.',
+        author: 'Mr. & Mrs. E. Eze',
+        role: 'Parents — Akukwu Street Campus'
+      }
+    ];
+    const qText = document.getElementById('quote-text');
+    const qAuthor = document.getElementById('quote-author');
+    const qRole = document.getElementById('quote-role');
+    function setQuote(idx) {
+      qText.textContent = quotes[idx].text;
+      qAuthor.textContent = quotes[idx].author;
+      qRole.textContent = quotes[idx].role;
+      document.querySelectorAll('.quote-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    setQuote(0);
+    document.querySelectorAll('.quote-dot').forEach((dot) => {
+      dot.addEventListener('click', () => setQuote(Number(dot.dataset.quote)));
+    });
+
+    // Info Modal
+    const dialog = document.getElementById('info-dialog');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+    const modalList = document.getElementById('modal-list');
+    const modalCta = document.getElementById('modal-cta');
+    const details = {
+      early: {
+        title: 'Early Years Foundation',
+        text: 'Creche, Kindergarten, and Nursery learners experience a calm, nurturing environment designed to spark curiosity, language fluency, and healthy social habits.',
+        items: ['Phonics, storytelling, rhymes, and early numeracy', 'Structured play, creativity, and attentive pastoral care', 'Safe, well-ventilated classrooms tailored to young learners']
+      },
+      primary: {
+        title: 'Primary School (Basic 1–6)',
+        text: 'Our Primary programme equips pupils with strong academic fundamentals while preparing them thoroughly for Common Entrance and FSLC examinations.',
+        items: ['English, Mathematics, Basic Science, Civic & Digital Literacy', 'Devotion assembly, cultural day, and moral formation', 'Dedicated teachers tracking every pupil’s steady progress']
+      },
+      college: {
+        title: 'Divine Step College (JSS 1–SSS 3)',
+        text: 'Located at 9A St. John’s Street, Aba, our College division prepares students for JSCE, WAEC, and NECO with hands-on practicals and exam discipline.',
+        items: ['Biology, Chemistry, and Physics laboratory practicals', 'Science, Arts, and Commercial senior pathways', 'Leadership clubs, academic mentoring, and career guidance']
+      }
+    };
+    document.querySelectorAll('[data-section]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = details[btn.dataset.section];
+        modalTitle.textContent = d.title;
+        modalText.textContent = d.text;
+        modalList.innerHTML = d.items.map((x) => `<li>${x}</li>`).join('');
+        modalCta.style.display = 'inline-flex';
+        dialog.showModal();
+      });
+    });
+    document.querySelectorAll('[data-open-anthem]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        modalTitle.textContent = 'School Anthem';
+        modalText.textContent = 'Insert the official, proofread Divine Step Schools Anthem here — updated to celebrate both Primary and College divisions.';
+        modalList.innerHTML = '';
+        modalCta.style.display = 'none';
+        dialog.showModal();
+      });
+    });
+    document.getElementById('modal-close').addEventListener('click', () => dialog.close());
+    modalCta.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    // ── Centralized School Contact Configuration ──
+    // Swap the WhatsApp number here OR update it anytime via Admin Settings
+    const DEFAULT_SCHOOL_CONFIG = {
+      admissionsWhatsapp: '09168960668', // Swap with the Principal's number later
+      admissionsLabel: 'Admissions Desk',
+      admissionsGreeting: 'Hello! I would like to apply for admission to Divine Step Schools (2026/2027 session).',
+      waecGreeting: 'Hello! I would like information about registering for approved examinations (WAEC, NECO, JSCE, or FSLC) at Divine Step Schools.'
+    };
+
+    function getSchoolConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ds-school-config') || 'null');
+        if (saved && typeof saved === 'object') {
+          return Object.assign({}, DEFAULT_SCHOOL_CONFIG, saved);
+        }
+      } catch (e) {}
+      return Object.assign({}, DEFAULT_SCHOOL_CONFIG);
+    }
+
+    function normalizeWhatsApp(raw) {
+      const digits = String(raw || '').replace(/\D+/g, '');
+      if (!digits) return '2349168960668';
+      if (digits.startsWith('234')) return digits;
+      if (digits.startsWith('0')) return '234' + digits.slice(1);
+      return '234' + digits;
+    }
+
+    function buildWhatsAppUrl(message) {
+      const cfg = getSchoolConfig();
+      const num = normalizeWhatsApp(cfg.admissionsWhatsapp);
+      return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+    }
+
+    function applyContactConfig() {
+      const cfg = getSchoolConfig();
+      document.querySelectorAll('[data-wa-link]').forEach((el) => {
+        const kind = el.getAttribute('data-wa-link');
+        const msg = (kind === 'exams' || kind === 'waec') ? cfg.waecGreeting : cfg.admissionsGreeting;
+        el.href = buildWhatsAppUrl(msg);
+      });
+      document.querySelectorAll('[data-wa-display]').forEach((el) => {
+        el.textContent = cfg.admissionsWhatsapp || DEFAULT_SCHOOL_CONFIG.admissionsWhatsapp;
+      });
+    }
+    applyContactConfig();
+
+    // Inquiry Form (saves locally + provides direct WhatsApp handoff)
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('p-name').value.trim();
+      const phone = document.getElementById('p-phone').value.trim();
+      const section = document.getElementById('p-section').value;
+      const campus = document.getElementById('p-campus').value;
+      const msg = document.getElementById('p-msg').value.trim();
+      const waMsg =
+        `Hello Divine Step Schools Admissions,\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Section: ${section}\n` +
+        `Campus: ${campus}` +
+        (msg ? `\nMessage: ${msg}` : '');
+      document.getElementById('inquiry-wa-send').href = buildWhatsAppUrl(waMsg);
+      document.getElementById('form-notice').classList.add('show');
+    });
+
+    // General Approved Examinations Form (WAEC, NECO, JSCE, FSLC)
+    const exTypeEl = document.getElementById('ex-type');
+    const exTrackWrap = document.getElementById('ex-track-wrap');
+    const exTrackEl = document.getElementById('ex-track');
+    const exSubmitBtn = document.getElementById('ex-submit-btn');
+    const exSubjectsLabel = document.getElementById('ex-subjects-label');
+
+    function syncExamFields() {
+      const val = exTypeEl.value;
+      const isSenior = val.startsWith('WAEC') || val.startsWith('NECO');
+      const shortName = val.split(' ')[0];
+      exSubmitBtn.textContent = `Submit ${shortName} Registration`;
+      if (isSenior) {
+        exTrackWrap.style.display = 'block';
+        exSubjectsLabel.textContent = 'Selected Subjects / Additional Notes';
+        if (exTrackEl.value === 'Not Applicable / General Curriculum') {
+          exTrackEl.selectedIndex = 0;
+        }
+      } else {
+        exTrackWrap.style.display = 'none';
+        exTrackEl.value = 'Not Applicable / General Curriculum';
+        exSubjectsLabel.textContent = 'Current Class / Additional Notes';
+      }
+    }
+    exTypeEl.addEventListener('change', syncExamFields);
+    syncExamFields();
+
+    document.getElementById('exam-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const examVal = exTypeEl.value;
+      const entry = {
+        id: 'exam-' + Date.now(),
+        submittedAt: new Date().toISOString(),
+        exam: examVal,
+        fullName: document.getElementById('ex-name').value.trim(),
+        dob: document.getElementById('ex-dob').value,
+        gender: document.getElementById('ex-gender').value,
+        phone: document.getElementById('ex-phone').value.trim(),
+        email: document.getElementById('ex-email').value.trim(),
+        category: document.getElementById('ex-category').value,
+        examYear: document.getElementById('ex-year').value,
+        track: exTrackWrap.style.display === 'none' ? 'General Curriculum' : exTrackEl.value,
+        subjects: document.getElementById('ex-subjects').value.trim()
+      };
+      try {
+        const list = JSON.parse(localStorage.getItem('ds-exam-registrations') || '[]');
+        list.unshift(entry);
+        localStorage.setItem('ds-exam-registrations', JSON.stringify(list));
+      } catch (err) {}
+
+      const waMsg =
+        `Hello Divine Step Schools Examination Desk,\n` +
+        `I would like to register for: ${entry.exam}\n` +
+        `Name: ${entry.fullName}\n` +
+        `DOB: ${entry.dob} (${entry.gender})\n` +
+        `Phone: ${entry.phone}\n` +
+        (entry.email ? `Email: ${entry.email}\n` : '') +
+        `Category: ${entry.category}\n` +
+        `Exam Year: ${entry.examYear}\n` +
+        `Track: ${entry.track}` +
+        (entry.subjects ? `\nSubjects/Notes: ${entry.subjects}` : '');
+
+      document.getElementById('exam-wa-send').href = buildWhatsAppUrl(waMsg);
+      document.getElementById('exam-notice').classList.add('show');
+    });
+  </script>
+</body>
+</html>
